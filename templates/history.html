@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}History | Health Connect{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('index') }}">← Dashboard</a>
+<section class="page-heading"><p class="eyebrow">YOUR HEALTH RECORD</p><h1>History</h1><p class="muted">Reports and readings saved on this device/server.</p></section>
+<section class="card"><h2>Uploaded reports</h2>
+{% if reports %}<div class="record-list">{% for r in reports %}<a class="record clickable" href="{{ url_for('report_detail', report_id=r.id) }}"><div><strong>{{ r.original_name }}</strong><small>{{ r.created_at[:16].replace('T',' ') }} · {{ r.language }}</small></div><span>Open →</span></a>{% endfor %}</div>{% else %}<p class="empty">No reports yet.</p>{% endif %}
+</section>
+<section class="card"><h2>Saved readings</h2>
+{% if readings %}<div class="record-list">{% for r in readings %}<div class="record"><div><strong>{{ r.kind }}</strong><small>{{ r.recorded_at[:16].replace('T',' ') }}{% if r.notes %} · {{ r.notes }}{% endif %}</small></div><b>{{ "%.1f"|format(r.value) }}{% if r.second_value %}/{{ "%.1f"|format(r.second_value) }}{% endif %} {{ r.unit }}</b></div>{% endfor %}</div>{% else %}<p class="empty">No readings yet.</p>{% endif %}
+</section>
+{% endblock %}

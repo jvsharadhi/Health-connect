@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Report Summary | Health Connect{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('index') }}">← Dashboard</a>
+<section class="page-heading"><p class="eyebrow">REPORT ANALYSIS</p><h1>Your report summary</h1><p class="muted">{{ report.original_name }} · {{ report.created_at[:16].replace('T',' ') }}</p></section>
+<section class="card">
+  <div class="section-heading"><h2>Summary in {{ report.language }}</h2><span class="icon">文</span></div>
+  <pre class="summary">{{ report.summary }}</pre>
+  <form action="{{ url_for('report_translate', report_id=report.id) }}" method="post" class="translate-form">
+    <label>Change summary language<select name="language">{% for lang in languages %}<option {% if lang == report.language %}selected{% endif %}>{{ lang }}</option>{% endfor %}</select></label>
+    <button class="button secondary">Translate summary</button>
+  </form>
+</section>
+<section class="card">
+  <h2>Extracted report text</h2>
+  <details><summary>View extracted text</summary><pre class="extracted">{{ report.extracted_text or "No text extracted." }}</pre></details>
+</section>
+<div class="disclaimer">This summary is based on text the application could extract. It may miss values, units or context. Always verify it against the original report and consult a qualified healthcare professional.</div>
+{% endblock %}

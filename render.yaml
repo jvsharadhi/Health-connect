@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: health-connect
+    runtime: python
+    plan: 0.5c-512mb
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DB_PATH
+        value: /var/data/health_connect.db
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
+    disk:
+      name: health-connect-data
+      mountPath: /var/data
+      sizeGB: 1
